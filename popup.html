@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Max Quality for YouTube</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #1f2328;
+      --muted: #656d76;
+      --border: #d0d7de;
+      --card: #f6f8fa;
+      --accent: #cc0000;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #181818;
+        --fg: #f1f1f1;
+        --muted: #aaaaaa;
+        --border: #333333;
+        --card: #222222;
+        --accent: #ff4e45;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 14px;
+      width: 280px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      background: var(--bg);
+      color: var(--fg);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    label {
+      cursor: pointer;
+    }
+    select {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 13px;
+    }
+    input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    .status {
+      margin-top: 10px;
+      min-height: 16px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <h1>Max Quality for YouTube</h1>
+  <div class="group">
+    <label class="row" for="enabled">
+      <span>自動高画質を有効にする</span>
+      <input type="checkbox" id="enabled">
+    </label>
+
+    <div class="field">
+      <label for="maxQuality">画質の上限</label>
+      <select id="maxQuality">
+        <option value="unlimited">上限なし（常に最高画質）</option>
+        <option value="hd2160">4K (2160p) まで</option>
+        <option value="hd1440">1440p まで</option>
+        <option value="hd1080">1080p まで</option>
+        <option value="hd720">720p まで</option>
+      </select>
+    </div>
+
+    <label class="row" for="includeShorts">
+      <span>Shorts も対象にする</span>
+      <input type="checkbox" id="includeShorts">
+    </label>
+  </div>
+  <div class="status" id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
